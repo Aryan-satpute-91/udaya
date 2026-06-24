@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Yatra+One&display=swap');
+@import "tailwindcss";
+
+/* ── Design Tokens ─────────────────────────────────── */
+:root {
+  --color-primary:        #0C6124;
+  --color-primary-dark:   #2D7A3A;
+  --color-saffron:        #E8720C;
+  --color-sky:            #1A6B9A;
+  --color-surface:        #f7fbf2;
+  --color-on-surface:     #181d18;
+  --color-on-sv:          #40493e;
+  --color-outline:        #707a6d;
+  --color-surface-low:    #f1f5ec;
+  --color-surface-high:   #e5e9e1;
+}
+
+/* ── Base ───────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes pageIn {
+  from { opacity:0; transform:translateY(8px); }
+  to   { opacity:1; transform:translateY(0);   }
+}
+.page-enter { animation: pageIn 0.35s ease-out; }
+
+/* ── Tailwind custom classes ────────────────────────── */
+@layer utilities {
+  /* Nav underline */
+  .nav-link { @apply relative; }
+  .nav-link::after {
+    content:''; position:absolute; width:0; height:2px;
+    bottom:-4px; left:0; background:#E8720C;
+    transition: width .3s ease;
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after { width:100%; }
+
+  /* Glass */
+  .glass {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+
+  /* Card hover */
+  .card-lift {
+    transition: box-shadow .3s ease, transform .3s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.13);
+  }
+
+  /* Fade-in-up */
+  .fade-in-up {
+    opacity:0; transform:translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-in-up.visible { opacity:1; transform:translateY(0); }
+
+  /* Timeline */
+  .timeline-item:not(:last-child)::before {
+    content:''; position:absolute; left:-21px; top:40px;
+    width:2px; height:calc(100% - 16px);
+    background: linear-gradient(to bottom, #2D7A3A, rgba(232,114,12,0.2));
+  }
+
+  /* News badges */
+  .badge-vikas  { @apply bg-pink-100 text-pink-800; }
+  .badge-shiksha { @apply bg-blue-100 text-blue-800; }
+  .badge-krishi  { @apply bg-amber-100 text-amber-800; }
+  .badge-swasthya{ @apply bg-green-100 text-green-800; }
+  .badge-samanya { @apply bg-gray-100 text-gray-700; }
+
+  /* Scroll progress */
+  #scroll-progress {
+    background: linear-gradient(to right, #2D7A3A, #E8720C);
+  }
+
+  /* Dot pattern */
+  .dot-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='2' cy='2' r='1.5' fill='%232D7A3A' fill-opacity='0.07'/%3E%3C/svg%3E");
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg,#0C6124,#E8720C);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+}
+
+/* ── Custom scrollbar ───────────────────────────────── */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:#f1f5ec; }
+::-webkit-scrollbar-thumb { background:#2D7A3A; border-radius:3px; }
+::-webkit-scrollbar-thumb:hover { background:#0C6124; }
+
+/* ── Wheat logo hover ───────────────────────────────── */
+.wheat-emoji { display:inline-block; transition:transform .3s ease; }
+.brand-logo:hover .wheat-emoji { transform:rotate(15deg); }
+
